@@ -261,6 +261,21 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* figure: an image in the open half of a wide featured face. Only the last
+   piece features at full panel width, so this is where it has room. */
+.quilt-figure {
+  position: absolute;
+  right: var(--space-6);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38%;
+  height: 78%;
+  object-fit: contain;
+  object-position: center;
+  pointer-events: none;
+}
+.quilt-tile[data-figure] .quilt-face p { max-width: 34ch; }
+
 /* card: readable, but not the piece in hand */
 .quilt-mid {
   display: flex;
@@ -358,6 +373,8 @@
   /* a phone-width card (about 106px) can't hold its description and its link
      without cutting a line in half; the featured face still carries it */
   .quilt-mid p { display: none; }
+  /* no open half on a phone-width face */
+  .quilt-figure { display: none; }
   /* nor a frame around its link */
   .quilt-tile[data-motif="frame"][data-state="card"]::after { display: none; }
   .quilt-tile[data-motif="frame"] .quilt-mid { padding: var(--space-4) var(--space-3); }

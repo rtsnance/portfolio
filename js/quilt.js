@@ -89,7 +89,9 @@
         fg:     art.getAttribute("data-brand-fg"),
         accent: art.getAttribute("data-brand-accent"),
         edge:   art.getAttribute("data-brand-edge"),
-        motif:  art.getAttribute("data-brand-motif")
+        motif:  art.getAttribute("data-brand-motif"),
+        figure: art.getAttribute("data-brand-figure"),
+        figureAlt: art.getAttribute("data-brand-figure-alt")
       }
     };
   }
@@ -302,6 +304,17 @@
     body.appendChild(metric);
     if (w.href) { rec.links.featured = body.appendChild(caseLink(w, "Read the case study")); }
     face.appendChild(body);
+    // A figure for the open half of a wide featured face (data-brand-figure).
+    // Shown by quilt.css only where the face is wide enough to hold it.
+    if (w.brand.figure) {
+      var fig = el("img", "quilt-figure");
+      fig.alt = w.brand.figureAlt || "";
+      fig.decoding = "async";
+      fig.loading = "lazy";
+      fig.src = w.brand.figure;
+      face.appendChild(fig);
+      t.setAttribute("data-figure", "");
+    }
     t.appendChild(face);
     rec.faces.featured = [face];
 
